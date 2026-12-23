@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'none'; img-src 'self' data: blob:; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- seo -->
+<title>合租分房｜誰住哪間、房租怎麼分才沒人想換房</title>
+<meta name="description" content="輸入總房租和房間，每個人私下寫出每間願意付多少，算出誰住哪間、各付多少。附平面圖、逐人對照、均分比較和遠端填寫連結，資料留在瀏覽器。">
+<link rel="canonical" href="https://rent-split.sectools.tw/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="合租分房">
+<meta property="og:title" content="合租分房｜誰住哪間、房租怎麼分才沒人想換房">
+<meta property="og:description" content="輸入總房租和房間，每個人私下寫出每間願意付多少，算出誰住哪間、各付多少。附平面圖、逐人對照、均分比較和遠端填寫連結，資料留在瀏覽器。">
+<meta property="og:url" content="https://rent-split.sectools.tw/">
+<meta property="og:image" content="https://rent-split.sectools.tw/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="合租分房操作畫面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="合租分房｜誰住哪間、房租怎麼分才沒人想換房">
+<meta name="twitter:description" content="輸入總房租和房間，每個人私下寫出每間願意付多少，算出誰住哪間、各付多少。附平面圖、逐人對照、均分比較和遠端填寫連結，資料留在瀏覽器。">
+<meta name="twitter:image" content="https://rent-split.sectools.tw/og-image.png">
+<meta name="twitter:image:alt" content="合租分房操作畫面">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://rent-split.sectools.tw/#app","name":"合租分房","url":"https://rent-split.sectools.tw/","description":"輸入總房租和房間，每個人私下寫出每間願意付多少，算出誰住哪間、各付多少。附平面圖、逐人對照、均分比較和遠端填寫連結，資料留在瀏覽器。","inLanguage":"zh-Hant-TW","applicationCategory":"LifestyleApplication","operatingSystem":"Web","featureList":["依出價分配房間與房租","傳手機輪流填寫與遠端邀請","逐人對照與均分比較"],"image":"https://rent-split.sectools.tw/og-image.png","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"TWD"},"subjectOf":{"@type":"WebPage","@id":"https://rent-split.sectools.tw/guide.html#page","url":"https://rent-split.sectools.tw/guide.html"}}</script>
+<!-- /seo -->
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="app.css?v=5a488766e8"><script src="engine.js?v=70b7361d99" defer></script><script src="plan.js?v=4c1404be2c" defer></script><script src="app.js?v=e0defe0f04" defer></script>
+</head><body>
+<header class="top"><div class="wrap"><h1><a class="brand" href="./"><img src="favicon.svg" width="36" height="36" alt="">合租分房 <i>Rent Plan</i></a></h1><nav><a href="guide.html" title="合租分房使用指南">算法說明</a><button type="button" id="data">資料與清除</button></nav></div></header>
+<main>
+<div id="home">
+<section id="sheet" aria-label="平面圖與結果"><div class="wrap sheet">
+<div id="plan"></div>
+<div class="block">
+<div class="cell name"><h2 id="sheetTitle"></h2><span id="sample">虛構範例</span></div>
+<div class="cell verdict"><small id="stage">結果</small><strong id="verdict"></strong></div>
+<div class="cell"><small>每月總房租</small><b id="blockRent"></b></div>
+<div class="cell"><small>每人均分的話</small><b id="blockEven"></b></div>
+<div class="cell act"><button type="button" id="copy">複製分房結果</button><button type="button" id="next" class="tagButton"></button><p>示意圖，未按實際格局與比例。</p></div>
+</div></div></section>
+<p id="live" class="quiet" role="status"></p>
+<div class="wrap">
+<div id="demo"><span>目前是虛構範例，內容都能改。</span><button type="button" id="start">開始自己的分租圖</button></div>
+<div id="alert" role="alert" hidden></div>
+<div class="desk">
+<section aria-labelledby="setupTitle"><h2 id="setupTitle">房子和室友</h2>
+<div class="pair"><label>每月總房租<span class="money"><i>NT$</i><input id="rent" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="例如 36,000"></span></label>
+<label>房租取到<select id="unit"><option value="1">1 元</option><option value="10">10 元</option><option value="50">50 元</option><option value="100">100 元</option></select></label></div>
+<div class="row"><h3 id="countTitle">房間</h3><div class="stepper" role="group" aria-label="房間數，也是室友組數"><button type="button" id="less" aria-label="少一間">−</button><output id="count"></output><button type="button" id="more" aria-label="多一間">＋</button></div></div>
+<div id="rooms"></div>
+<div class="row"><h3>室友</h3><span class="mid">兩人同住一間算一組</span></div>
+<div id="people"></div>
+</section>
+<section aria-labelledby="bidTitle"><h2 id="bidTitle">各自出價</h2>
+<p class="lead">每個人把總房租分到所有房間，寫下自己覺得每間值多少。別人看不到你填的數字，算出來才準。</p>
+<div id="fix" hidden></div>
+<ul id="bids"></ul>
+<div class="buttons"><button type="button" id="pass" class="primary">傳手機輪流填</button><button type="button" id="paste">貼上回覆連結</button></div>
+<p class="mid">不在同一個地方時，用「邀請」把填寫頁傳給室友，對方填完會給你一條回覆連結。</p>
+</section></div>
+<section id="result" aria-labelledby="resultTitle"><h2 id="resultTitle">誰住哪間、付多少</h2><div id="answer"></div></section>
+</div></div>
+<div id="guest" class="wrap" hidden></div>
+</main>
+<footer class="wrap"><span id="saved">資料只存在這個瀏覽器</span><a href="https://sectools.tw/tools/" target="_blank" rel="noopener">SecTools.tw ↗</a></footer>
+<div class="st-support"><a class="st-coffee" href="https://sectools.tw/support" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 5V3m4 2V2m4 3V3"/></svg><span>小額贊助</span></a></div>
+<dialog id="box" aria-labelledby="boxTitle"><div class="boxHead"><h2 id="boxTitle"></h2><button type="button" id="close" aria-label="關閉">×</button></div><div id="boxBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
